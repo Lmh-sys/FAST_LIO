@@ -366,6 +366,17 @@ void ImuProcess::Process(const MeasureGroup &meas,  esekfom::esekf<state_ikfom, 
       //          imu_state.grav[0], imu_state.grav[1], imu_state.grav[2], mean_acc.norm(), cov_bias_gyr[0], cov_bias_gyr[1], cov_bias_gyr[2], cov_acc[0], cov_acc[1], cov_acc[2], cov_gyr[0], cov_gyr[1], cov_gyr[2]);
       fout_imu.open(DEBUG_FILE_DIR("imu.txt"),ios::out);
     }
+    std::cout << "IMU Initial Done: Gravity: " 
+          << std::fixed << std::setprecision(4) 
+          << imu_state.grav[0] << " " << imu_state.grav[1] << " " << imu_state.grav[2] << " " << mean_acc.norm()
+          << "; mean_acc: " 
+          << mean_acc[0] << " " << mean_acc[1] << " " << mean_acc[2]
+          << "; state.bias_g: " 
+          << cov_bias_gyr[0] << " " << cov_bias_gyr[1] << " " << cov_bias_gyr[2]
+          << "; acc covarience: " << std::setprecision(8) 
+          << cov_acc[0] << " " << cov_acc[1] << " " << cov_acc[2]
+          << "; gry covarience: " 
+          << cov_gyr[0] << " " << cov_gyr[1] << " " << cov_gyr[2] << std::endl;
 
     return;
   }

@@ -992,9 +992,12 @@ private:
             lasermap_fov_segment();
 
             /*** downsample the feature points in a scan ***/
+            t1 = omp_get_wtime();
             downSizeFilterSurf.setInputCloud(feats_undistort);
             downSizeFilterSurf.filter(*feats_down_body);
-            t1 = omp_get_wtime();
+            
+            if(scan_num%10 == 0)
+              cout << "[ mapping ]: In num: "<<feats_undistort->points.size()<<" downsamp "<<feats_down_body->points.size()<<" Map num: "<<ikdtree.validnum()<<"effect num:"<<effct_feat_num << " time:" << omp_get_wtime() - t1 <<endl;
             feats_down_size = feats_down_body->points.size();
             /*** initialize the map kdtree ***/
             if(ikdtree.Root_Node == nullptr)
